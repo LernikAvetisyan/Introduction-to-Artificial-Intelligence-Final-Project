@@ -16,9 +16,9 @@
 
 ## About
 
-This repository presents my contribution to the graduate-level AAI 501 final team project at the University of San Diego. The project investigates human activity recognition (HAR) using engineered features derived from smartphone accelerometer and gyroscope measurements.
+This repository presents the graduate-level AAI 501 final team project at the University of San Diego. The project investigates human activity recognition (HAR) using engineered features derived from smartphone accelerometer and gyroscope measurements.
 
-The complete team project compares supervised classification, feature selection, dimensionality reduction, unsupervised clustering, and neural networks. This personal portfolio repository focuses on my PCA and clustering work, including participant-aware evaluation and an experiment comparing classification with and without cluster-distance features.
+The complete team project compares supervised classification, feature selection, dimensionality reduction, unsupervised clustering, and neural networks. This personal portfolio edition preserves the team's notebooks and final technical report, with particular emphasis on my PCA and clustering contribution, participant-aware evaluation, and the experiment comparing classification with and without cluster-distance features.
 
 The original team project is available at [aai501-har-project](https://github.com/lubin2011/aai501-har-project).
 
@@ -54,11 +54,21 @@ The project uses the [UCI Human Activity Recognition Using Smartphones dataset](
 | Moving | Walking, walking upstairs, walking downstairs |
 | Stationary | Sitting, standing, laying |
 
-The notebook automatically downloads and extracts the official dataset in Google Colab. Raw data are not included in the repository.
+The PCA and clustering notebook automatically downloads and extracts the official dataset in Google Colab. Raw data are not included in the repository.
 
 ---
 
-## Project Workflow
+## Team Project Notebooks
+
+| Notebook | Contribution and contents |
+|---|---|
+| [01 Baseline Models](notebooks/01_baseline_models.ipynb) | Francois Lubin: data checks and baseline supervised classifiers |
+| [02 Tuning and Feature Selection](notebooks/02_tuning_and_feature_selection.ipynb) | Francois Lubin: volunteer-wise tuning and feature ranking |
+| [02b Volunteer Error Analysis](notebooks/02b_volunteer_error_analysis.ipynb) | Francois Lubin: participant-specific errors and phone orientation |
+| [03 Clustering and PCA](notebooks/03_clustering_and_pca.ipynb) | Lernik Avetisyan: dimensionality reduction, clustering, centroid distances, and grouped validation |
+| [04 Neural Network](notebooks/04_neural_network.ipynb) | Alex Denbaugh: MLP architecture and feature-representation comparisons |
+
+## PCA and Clustering Workflow
 
 | Section | Analysis |
 |---|---|
@@ -138,7 +148,7 @@ The mean paired improvement is approximately 0.0011 before rounding. Statistical
 
 ---
 
-## Team Project Context
+## Team Project Results
 
 The complete team project includes additional methods and experiments. The following table summarizes reported team results on the original nine unseen test participants.
 
@@ -152,6 +162,30 @@ The complete team project includes additional methods and experiments. The follo
 | Baseline Random Forest | 92.9% |
 | Baseline k-NN | 88.0% |
 
+### Feature Selection
+
+| Features retained | Plain RF ranking accuracy | Decorrelated RF ranking accuracy |
+|---|---:|---:|
+| 10 | 53.3% | 87.4% |
+| 50 | 88.4% | 92.9% |
+| 150 | 93.2% | 93.5% |
+| 561 | 95.0% | 95.0% |
+
+Decorrelated ranking skips features with absolute correlation above 0.8 with an already selected feature. The 561-feature result here uses the tuned Logistic Regression configuration rather than the baseline configuration.
+
+### Neural Network Comparison
+
+| Feature representation | Test accuracy | Macro F1 |
+|---|---:|---:|
+| 561 features, regularized MLP | 0.947 | 0.947 |
+| 561 features, baseline MLP | 0.944 | 0.944 |
+| 150 decorrelated features | 0.932 | 0.931 |
+| 63 PCA components | 0.916 | 0.916 |
+
+### Volunteer Error Analysis
+
+Accuracy varied substantially by test participant, from about 83% for volunteer 10 to above 99% for volunteer 24. Sitting and standing were particularly difficult to distinguish for some participants.
+
 These results represent separate team experiments and are not all direct controlled comparisons with the PCA and cluster-distance experiment.
 
 | Team member | Primary contribution |
@@ -160,7 +194,7 @@ These results represent separate team experiments and are not all direct control
 | Lernik Avetisyan | PCA, K-Means, Ward hierarchical clustering, cluster-distance classification, and participant-aware validation |
 | Alex Denbaugh | MLP neural network comparison, final report assembly, and presentation coordination |
 
-The other team notebooks and shared report are linked through the original repository rather than reproduced here.
+The original team repository is credited above. Each notebook retains its original content and attribution.
 
 ---
 
@@ -179,8 +213,14 @@ The other team notebooks and shared report are linked through the original repos
 
 ```text
 Introduction-to-Artificial-Intelligence-Final-Project/
+├── docs/
+│   └── Final-Project-Report-Team-5.pdf
 ├── notebooks/
-│   └── 03_clustering_and_pca.ipynb
+│   ├── 01_baseline_models.ipynb
+│   ├── 02_tuning_and_feature_selection.ipynb
+│   ├── 02b_volunteer_error_analysis.ipynb
+│   ├── 03_clustering_and_pca.ipynb
+│   └── 04_neural_network.ipynb
 ├── data/
 │   └── README.md
 ├── .gitignore
@@ -189,7 +229,19 @@ Introduction-to-Artificial-Intelligence-Final-Project/
 └── requirements.txt
 ```
 
+## Project Documents
+
+| Document | Description |
+|---|---|
+| [Final Project Report (PDF)](docs/Final-Project-Report-Team-5.pdf) | Original team technical report covering the complete HAR project. |
+
 ## Installation and Execution
+
+### Team notebooks
+
+Install the dependencies using `pip install -r requirements.txt`. Download the official UCI HAR dataset, extract the inner archive, and place the dataset in `data/UCI HAR Dataset/`. See [dataset setup](data/README.md) for details. Open the notebooks in Jupyter and follow their individual setup instructions.
+
+### PCA and clustering notebook
 
 The recommended environment is Google Colab because the notebook uses the `/content/uci_har` directory and automatically downloads the official dataset.
 
