@@ -18,7 +18,7 @@
 
 This repository presents the graduate-level AAI 501 final team project at the University of San Diego. The project investigates human activity recognition (HAR) using engineered features derived from smartphone accelerometer and gyroscope measurements.
 
-The complete team project compares supervised classification, feature selection, dimensionality reduction, unsupervised clustering, and neural networks. This personal portfolio edition preserves the team's notebooks and final technical report, with particular emphasis on my PCA and clustering contribution, participant-aware evaluation, and the experiment comparing classification with and without cluster-distance features.
+The complete team project compares supervised classification, feature selection, dimensionality reduction, unsupervised clustering, and neural networks. This personal portfolio edition preserves the team's notebooks, final technical report, and final presentation, with particular emphasis on my PCA and clustering contribution, participant-aware evaluation, and the experiment comparing classification with and without cluster-distance features.
 
 The original team project is available at [aai501-har-project](https://github.com/lubin2011/aai501-har-project).
 
@@ -214,6 +214,7 @@ The original team repository is credited above. Each notebook retains its origin
 ```text
 Introduction-to-Artificial-Intelligence-Final-Project/
 ├── docs/
+│   ├── Final-Project-Presentation-Slides-Team-5.pptx
 │   └── Final-Project-Report-Team-5.pdf
 ├── notebooks/
 │   ├── 01_baseline_models.ipynb
@@ -234,6 +235,7 @@ Introduction-to-Artificial-Intelligence-Final-Project/
 | Document | Description |
 |---|---|
 | [Final Project Report (PDF)](docs/Final-Project-Report-Team-5.pdf) | Original team technical report covering the complete HAR project. |
+| [Final Project Presentation (PPTX)](docs/Final-Project-Presentation-Slides-Team-5.pptx) | Final Team 5 presentation slides for the HAR project. |
 
 ## Installation and Execution
 
